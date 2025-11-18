@@ -1,0 +1,40 @@
+# Arquivos compilados
+*.o
+*.exe
+*.out
+benchmark_standalone
+benchmark_mpi
+hpl_benchmark
+fft_benchmark
+monte_carlo_pi
+simple_hpl
+mpi_test
+mpi_ring
+mpi_collective
+
+# Resultados de benchmarks
+results/*.txt
+!results/.gitkeep
+
+# Docker
+.dockerignore
+
+# Backup local
+backup_beowulf/
+
+# Arquivos temporários
+*.tmp
+*.log
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-*
+
+# Arquivos de sistema
+desktop.ini
+

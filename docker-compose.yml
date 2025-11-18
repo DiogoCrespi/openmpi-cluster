@@ -1,0 +1,128 @@
+services:
+  master:
+    build: .
+    container_name: openmpi-master
+    hostname: master
+    networks:
+      openmpi-net:
+        ipv4_address: 172.20.0.10
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 4G
+        reservations:
+          cpus: '0.5'
+          memory: 2G
+    volumes:
+      - ./benchmarks:/opt/openmpi/benchmarks
+      - ./results:/opt/openmpi/results
+    environment:
+      - OMPI_ALLOW_RUN_AS_ROOT=1
+      - OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
+    command: ["/usr/sbin/sshd", "-D"]
+    depends_on:
+      - slave1
+      - slave2
+      - slave3
+      - slave4
+
+  slave1:
+    build: .
+    container_name: openmpi-slave1
+    hostname: slave1
+    networks:
+      openmpi-net:
+        ipv4_address: 172.20.0.11
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 2G
+        reservations:
+          cpus: '0.25'
+          memory: 1G
+    volumes:
+      - ./benchmarks:/opt/openmpi/benchmarks
+      - ./results:/opt/openmpi/results
+    environment:
+      - OMPI_ALLOW_RUN_AS_ROOT=1
+      - OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
+    command: ["/usr/sbin/sshd", "-D"]
+
+  slave2:
+    build: .
+    container_name: openmpi-slave2
+    hostname: slave2
+    networks:
+      openmpi-net:
+        ipv4_address: 172.20.0.12
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 2G
+        reservations:
+          cpus: '0.25'
+          memory: 1G
+    volumes:
+      - ./benchmarks:/opt/openmpi/benchmarks
+      - ./results:/opt/openmpi/results
+    environment:
+      - OMPI_ALLOW_RUN_AS_ROOT=1
+      - OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
+    command: ["/usr/sbin/sshd", "-D"]
+
+  slave3:
+    build: .
+    container_name: openmpi-slave3
+    hostname: slave3
+    networks:
+      openmpi-net:
+        ipv4_address: 172.20.0.13
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 2G
+        reservations:
+          cpus: '0.25'
+          memory: 1G
+    volumes:
+      - ./benchmarks:/opt/openmpi/benchmarks
+      - ./results:/opt/openmpi/results
+    environment:
+      - OMPI_ALLOW_RUN_AS_ROOT=1
+      - OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
+    command: ["/usr/sbin/sshd", "-D"]
+
+  slave4:
+    build: .
+    container_name: openmpi-slave4
+    hostname: slave4
+    networks:
+      openmpi-net:
+        ipv4_address: 172.20.0.14
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 2G
+        reservations:
+          cpus: '0.25'
+          memory: 1G
+    volumes:
+      - ./benchmarks:/opt/openmpi/benchmarks
+      - ./results:/opt/openmpi/results
+    environment:
+      - OMPI_ALLOW_RUN_AS_ROOT=1
+      - OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
+    command: ["/usr/sbin/sshd", "-D"]
+
+networks:
+  openmpi-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+          gateway: 172.20.0.1
