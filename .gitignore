@@ -19,9 +19,6 @@ results/*.txt
 # Docker
 .dockerignore
 
-# Backup local
-backup_beowulf/
-
 # Arquivos temporários
 *.tmp
 *.log
